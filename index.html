@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Graphic Designer & Video Editor</title>
+<style>
+:root{
+  --bg:#171020;--panel:#221733;--line:#36284d;--ink:#f4effb;--mute:#a99bc0;
+  --hot:#ff4d6d;--amber:#ffc857;--cyan:#5ee0d0;
+  --display:"Bahnschrift","Franklin Gothic Medium","Arial Narrow",Impact,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(23,16,32,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+.links{display:flex;gap:26px;font-size:14.5px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.hire{background:var(--hot);color:#fff;padding:9px 18px;border-radius:6px;font-weight:600;font-size:14px}
+
+/* hero */
+.hero{padding:70px 0 56px}
+.avail{font-family:var(--mono);font-size:13px;color:var(--cyan);display:flex;align-items:center;gap:8px;margin:0 0 18px}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(48px,9.5vw,128px);line-height:.95;margin:0;letter-spacing:-.01em}
+.role{font-family:var(--display);font-size:clamp(20px,3vw,32px);color:var(--amber);margin:14px 0 0}
+.lead{max-width:560px;color:var(--mute);font-size:17px;margin:18px 0 0}
+.tl{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.ruler{height:26px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%);position:relative}
+.trk{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line)}
+.trk:last-of-type{border-bottom:0}
+.trk b{font-family:var(--mono);font-size:11px;color:var(--mute);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+.lane{position:relative;height:50px}
+.clip{position:absolute;top:6px;bottom:6px;border-radius:5px;padding:0 10px;display:flex;align-items:center;font-size:13px;font-weight:600;color:#1a1024;white-space:nowrap;overflow:hidden;transition:filter .15s}
+.clip:hover{filter:brightness(1.15)}
+.c1{background:var(--hot);color:#fff}.c2{background:var(--amber)}.c3{background:var(--cyan)}.c4{background:#b79cff}
+.wave{background:repeating-linear-gradient(90deg,#4a3a66 0 2px,transparent 2px 5px);opacity:.9;color:var(--mute)}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:var(--hot);left:44px;z-index:5;pointer-events:none}
+.ph span{position:absolute;top:2px;left:6px;font-family:var(--mono);font-size:11px;background:var(--hot);color:#fff;padding:1px 6px;border-radius:3px;white-space:nowrap}
+
+/* sections */
+section{padding:64px 0 8px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-family:var(--display);font-size:clamp(30px,4.5vw,48px);margin:0;line-height:1}
+.sh p{margin:0;color:var(--mute);max-width:420px;font-size:15px}
+
+.card{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--panel);border-radius:8px;overflow:hidden;cursor:pointer;text-align:left}
+.card img,.card video,.card .ph-art{width:100%;height:100%;object-fit:cover;display:block}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(10,6,16,.88));font-size:14px;font-weight:600}
+.card .cap small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.card .play{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:12px}
+.card:hover{border-color:var(--hot)}
+.ph-art{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-family:var(--mono);font-size:12px;text-align:center;padding:12px}
+
+.reels{display:flex;gap:16px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.reels .card{flex:0 0 232px;aspect-ratio:9/16;scroll-snap-align:start}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.vids .card{aspect-ratio:16/9}
+.gfx{columns:3 270px;column-gap:16px}
+.gfx .card{margin-bottom:16px;break-inside:avoid}
+.gfx .card img,.gfx .card .ph-art{height:auto}
+
+/* carousels */
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.car{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.car-s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:1131/1600;scrollbar-width:none}
+.car-s::-webkit-scrollbar{display:none}
+.car-s>*{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.car-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-size:14px;font-weight:600}
+.car-f small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.car-b{display:flex;align-items:center;gap:8px}
+.car-b button{background:var(--bg);border:1px solid var(--line);width:30px;height:30px;border-radius:50%;cursor:pointer}
+.car-b button:hover{border-color:var(--amber)}
+.car-n{font-family:var(--mono);font-size:12px;color:var(--mute);min-width:34px;text-align:center}/* print */
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--panel);border:1px solid var(--line);padding:9px 20px;border-radius:6px;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected="true"]{background:var(--hot);border-color:var(--hot);color:#fff}
+.prt{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pg-n{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:4px}/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.about p{color:var(--mute);font-size:16.5px;margin:0 0 16px;max-width:60ch}
+.exp{font-family:var(--display);font-size:clamp(54px,8vw,92px);line-height:1;color:var(--amber);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:6px;font-size:14px}
+h3{font-family:var(--display);font-size:22px;margin:22px 0 12px}
+h3:first-child{margin-top:0}
+.svc li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.svc{list-style:none;margin:0;padding:0}
+
+footer{margin-top:72px;border-top:1px solid var(--line);padding:56px 0 40px}
+.big{font-family:var(--display);font-size:clamp(32px,6vw,72px);line-height:1;margin:0 0 22px}
+.ct{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:16px}
+.ct a{border-bottom:1px solid var(--hot)}
+.copy{color:var(--mute);font-size:13px;margin-top:34px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,5,13,.94);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb-in{max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-in img,.lb-in video{max-width:100%;max-height:82vh;border-radius:6px;background:#000}
+.lb-t{color:var(--mute);font-size:14px;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+
+/* owner tool */
+.add{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer}
+.add:hover{border-color:var(--amber)}
+.dlg{position:fixed;right:18px;bottom:70px;z-index:40;width:min(340px,calc(100% - 36px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:none;font-size:14px}
+.dlg.on{display:block}
+.dlg p{margin:0 0 12px;color:var(--mute)}
+.dlg input{width:100%;color:var(--mute)}
+
+@media(max-width:820px){
+  .links{display:none}.about{grid-template-columns:1fr}
+  .hero{padding-top:44px}.lane{height:44px}.clip{font-size:11.5px;padding:0 6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.edu{list-style:none;margin:0;padding:0}
+.edu li{padding:4px 0 18px 18px;border-left:2px solid var(--line);position:relative}
+.edu li::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.edu b{display:block;font-weight:600}
+.edu span{color:var(--mute);font-size:14px}
+.edu a{display:inline-block;margin-top:4px;font-size:13.5px;color:var(--amber);border-bottom:1px solid var(--amber)}
+.edu-row{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.edu2{display:flex;gap:28px}
+.edu2 .it{flex:1}
+.edu2 .sep{width:1px;background:#4d3b6b;flex:none}
+.edu2 .it b{display:block;font-weight:600;font-size:18px}
+.edu2 .it span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.edu2 .it a{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--amber);border-bottom:1px solid var(--amber)}
+@media(max-width:820px){.edu2{flex-direction:column}.edu2 .sep{width:100%;height:1px}}.edu-row{display:grid;grid-template-columns:1.1fr 1fr;gap:44px}
+.edu2{gap:28px}
+.edu2 .it{min-width:0}
+.edu-row{gap:28px}
+.er-exp{border-left:1px solid #4d3b6b;padding-left:28px}
+.exp-list{display:flex;flex-direction:column;gap:22px}
+.xi b{display:block;font-weight:600;font-size:18px}
+.xi span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+@media(max-width:820px){.er-exp{border-left:0;padding-left:0}}
+@media(max-width:820px){.edu-row{grid-template-columns:1fr}}.add,.dlg{display:none}</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><i></i><span data-f="name">Your Name</span></a>
+    <nav class="links">
+      <a href="#reels">Reels</a><a href="#videos">Videos</a><a href="#graphics">Graphics</a><a href="#carousels">Carousels</a><a href="#print">Print</a><a href="#about">About</a>
+    </nav>
+    <a href="#contact" class="hire">Hire me</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <p class="avail">Available for freelance projects</p>
+  <h1 data-f="name">Your Name</h1>
+  <p class="role">Graphic Designer &amp; Video Editor</p>
+  <p class="lead">1.5 years of cutting reels, brand videos and designing posters that hold attention in the first three seconds.</p>
+
+  <div class="tl" aria-label="Timeline of my work. Click a clip to jump to that work.">
+    <div class="ruler"></div>
+    <div class="trk"><b>V2</b><div class="lane">
+      <a class="clip c2" href="#graphics" style="left:2%;width:26%">Social Media Ads</a>
+      <a class="clip c4" href="#graphics" style="left:31%;width:22%">Carousels & Infographics</a>
+      <a class="clip c3" href="#graphics" style="left:56%;width:24%">Brand Identity & Logo Design</a>
+    </div></div>
+    <div class="trk"><b>V1</b><div class="lane">
+      <a class="clip c1" href="#reels" style="left:0;width:38%">Reels & Shorts Editing</a>
+      <a class="clip c2" href="#videos" style="left:39%;width:34%">Product & E-Commerce Graphics</a>
+      <a class="clip c3" href="#videos" style="left:74%;width:26%">Minimalist Poster Designs</a>
+    </div></div>
+    <div class="trk"><b>A1</b><div class="lane"><div class="clip wave" style="left:0;width:100%"></div></div></div>
+    <div class="ph" id="ph"><span id="tc">00:00:00:00</span></div>
+  </div>
+</div>
+
+<section id="reels"><div class="wrap">
+  <div class="sh"><h2>Reels</h2><p>Vertical edits for Instagram, Shorts and Reels. Hover to preview, tap to watch with sound.</p></div>
+  <div class="reels" id="gReels"></div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <div class="sh"><h2>Videos</h2><p>Brand films, events, promos and long-form edits.</p></div>
+  <div class="vids" id="gVids"></div>
+</div></section>
+
+<section id="graphics"><div class="wrap">
+  <div class="sh"><h2>Graphics</h2><p>Posters, social media creatives, thumbnails and brand design.</p></div>
+  <div class="gfx" id="gGfx"></div>
+</div></section>
+
+<section id="carousels"><div class="wrap">
+  <div class="sh"><h2>Carousels</h2><p>Multi-slide Instagram and LinkedIn posts. Swipe or use the arrows to go through each slide.</p></div>
+  <div class="cars" id="gCars"></div>
+</div></section><section id="print"><div class="wrap">
+  <div class="sh"><h2>Print &amp; Packaging</h2><p>Packaging design and magazine layouts. Click a project to see every angle or page.</p></div>
+  <div class="tabs" id="tabs">
+    <button data-t="packaging" aria-selected="true">Packaging</button>
+    <button data-t="magazine" aria-selected="false">Magazine</button>
+  </div>
+  <div class="prt" id="gPrint"></div>
+</div></section><section id="about"><div class="wrap about">
+  <div>
+    <p class="exp" data-f="exp">1.5 yrs</p>
+    <h3>Experience in design and editing</h3>
+    <p data-f="bio">Write 2 to 3 lines about yourself here. What you edit, who you have worked with and what kind of results you deliver.</p>
+    <h3>Tools</h3>
+    <ul class="chips" id="tools"></ul>
+    
+  </div>
+  <div>
+    <h3>What I do</h3>
+    <ul class="svc" id="svc"></ul>
+  </div>
+  <div class="edu-row">
+  <div class="er-edu">
+    <h3>Education</h3>
+    <div class="edu2" id="edu"></div>
+  </div>
+  <div class="er-exp">
+    <h3>Experience</h3>
+    <div class="exp-list" id="expList"></div>
+  </div>
+</div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2 class="big">Have a project?<br>Let us make it.</h2>
+  <div class="ct" id="ct"></div>
+  <p class="copy">&copy; <span data-f="name">Your Name</span></p>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" id="lbX" aria-label="Close">&#10005;</button>
+  <button class="pv" id="lbP" aria-label="Previous">&#8249;</button>
+  <button class="nx" id="lbN" aria-label="Next">&#8250;</button>
+  <div class="lb-in"><div id="lbM"></div><div class="lb-t" id="lbT"></div></div>
+</div>
+
+<div class="lb" id="pvw" role="dialog" aria-modal="true">
+  <button class="x" id="pvX" aria-label="Close">&#10005;</button>
+  <button class="pv" id="pvP" aria-label="Previous">&#8249;</button>
+  <button class="nx" id="pvN" aria-label="Next">&#8250;</button>
+  <div class="lb-in"><div id="pvM"></div><div class="lb-t" id="pvT"></div></div>
+</div><button class="add" id="addBtn">+ Add media</button>
+<div class="dlg" id="dlg">
+  <p>Choose photos, videos or reels from your computer. They show up instantly. Vertical videos go to Reels automatically.</p>
+  <input type="file" id="file" accept="image/*,video/*" multiple>
+  <p style="margin:12px 0 0;font-size:12.5px">This is a preview only and clears on refresh. To keep files permanently, copy them into the <b>media</b> folder and list them in the <b>WORK</b> list in this file.</p>
+</div>
+
+<script>
+/* ============ EDIT THIS PART ============ */
+const CONFIG = {
+  name: "DHEERAJ SHARMA ",
+  exp: "1.5 yrs",
+  bio: "Passionate designer and video editor transforming concepts into compelling visual stories using industry-standard tools and continuous learning",
+  email: "dheeraj.kj42@gmail.com",
+  phone: "+91 70300 82747",
+  instagram: "@yogeshrajey",
+  tools: ["Photoshop","Illustrator","Adobe InDesign","CorelDRAW","Premiere Pro","CapCut"],
+  services: ["Reels and short-form video editing","Brand and promo videos","Colour correction and grading","Posters and social media creatives","YouTube thumbnails","Logo and brand design"]
+};
+
+/* type: "reel" | "video" | "image"
+   src: file path like "media/reel1.mp4". Leave "" to show a placeholder slot.
+   Optional: poster: "media/reel1.jpg" (cover image for a video) */
+const WORK = [
+{type:"image", src:"media/poster1-styled.jpg", title:"Humandroid Poster", cat:"Poster"},
+  {type:"image", src:"media/poster2.jpg", title:"Travel Poster", cat:"Poster"},
+      {type:"reel", src:"media/reel1.mp4", title:"Coaching Promo", cat:"Education"},
+  {type:"reel", src:"media/reel2.mp4", title:"Social Media Tips", cat:"Talking-head edit"},
+  {type:"reel", src:"media/reel3.mp4", title:"Social Media Tips", cat:"Talking-head edit"},
+  {type:"reel", src:"media/reel4.mp4", title:"Social Media Tips", cat:"Talking-head edit"},
+{type:"reel", src:"media/reel5.mp4", title:"Social Media Tips", cat:"Talking-head edit"},
+  {type:"video", src:"media/video1.mp4", title:"Brand Film", cat:"Brand film"},
+  {type:"video", src:"media/video2.mp4", title:"Brand Film", cat:"Brand film"},
+  {type:"video", src:"media/video3.mp4", title:"Brand Film", cat:"Brand film"},
+{type:"image", src:"media/poster3.jpg", title:"Travel Poster", cat:"Poster"},
+  {type:"image", src:"media/poster4.jpg", title:"Thumbnail title", cat:"YouTube thumbnail", r:"16/9"},
+  {type:"image", src:"media/poster5.jpg", title:"Creative title", cat:"Social media", r:"1/1"},
+  {type:"image", src:"media/poster6.jpg", title:"Evanvix", cat:"Logo", r:"1/1"},
+  {type:"image", src:"media/poster7.jpg", title:"Why choose Clear Aligners?", cat:"GMB Poster", r:"3/4"}
+];
+/* ========================================= */
+
+const $ = id => document.getElementById(id);
+const HUES = [345,38,170,265,200,20];
+
+/* fill text */
+document.querySelectorAll("[data-f]").forEach(e => { if (CONFIG[e.dataset.f]) e.textContent = CONFIG[e.dataset.f]; });
+document.title = CONFIG.name + " | Graphic Designer & Video Editor";
+$("tools").innerHTML = CONFIG.tools.map(t => "<li>" + t + "</li>").join("");
+$("svc").innerHTML = CONFIG.services.map(t => "<li>" + t + "</li>").join("");
+$("ct").innerHTML =
+  '<a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>' +
+  '<a href="tel:' + CONFIG.phone.replace(/\s/g,"") + '">' + CONFIG.phone + '</a>' +
+  '<span>Instagram ' + CONFIG.instagram + '</span>';
+
+/* cards */
+function build(){
+  const g = {reel:$("gReels"), video:$("gVids"), image:$("gGfx")};
+  Object.values(g).forEach(e => e.innerHTML = "");
+  WORK.forEach((w, i) => {
+    const b = document.createElement("button");
+    b.className = "card"; b.dataset.i = i;
+    b.setAttribute("aria-label", "Open " + w.title);
+    let inner;
+    const h = HUES[i % HUES.length];
+    if (!w.src){
+      const ratio = w.type === "image" ? (w.r || "4/3") : (w.type === "reel" ? "9/16" : "16/9");
+      inner = '<div class="ph-art" style="aspect-ratio:' + ratio + ';background:linear-gradient(145deg,hsl(' + h + ' 55% 32%),hsl(' + ((h+50)%360) + ' 50% 16%))">Your ' + w.type + ' goes here</div>';
+    } else if (w.type === "image"){
+      inner = '<img src="' + w.src + '" alt="' + w.title + '" loading="lazy">';
+    } else {
+      inner = '<video src="' + w.src + (w.poster ? '' : '#t=0.5') + '" ' + (w.poster ? 'poster="' + w.poster + '" ' : '') + 'muted loop playsinline preload="metadata"></video>';
+    }
+    if (w.type !== "image") inner += '<span class="play">&#9654;</span>';
+    inner += '<span class="cap">' + w.title + '<small>' + w.cat + '</small></span>';
+    b.innerHTML = inner;
+    const v = b.querySelector("video");
+    if (v){
+      b.addEventListener("mouseenter", () => v.play().catch(() => {}));
+      b.addEventListener("mouseleave", () => { v.pause(); });
+    }
+    b.addEventListener("click", () => openLb(i));
+    g[w.type].appendChild(b);
+  });
+}
+
+/* lightbox */
+let cur = 0, list = [];
+function openLb(i){
+  list = WORK.map((w, k) => k).filter(k => WORK[k].type === WORK[i].type);
+  cur = list.indexOf(i); show(); $("lb").classList.add("on");
+}
+function show(){
+  const w = WORK[list[cur]], m = $("lbM");
+  if (!w.src) m.innerHTML = '<div class="ph-art" style="width:min(80vw,520px);aspect-ratio:' + (w.type==="reel"?"9/16":"16/9") + ';background:var(--panel);border-radius:8px">Add your file to see it here</div>';
+  else if (w.type === "image") m.innerHTML = '<img src="' + w.src + '" alt="' + w.title + '">';
+  else m.innerHTML = '<video src="' + w.src + '" controls autoplay playsinline ' + (w.type==="reel" ? 'style="max-height:82vh"' : '') + '></video>';
+  $("lbT").textContent = w.title + " | " + w.cat;
+}
+function closeLb(){ $("lb").classList.remove("on"); $("lbM").innerHTML = ""; }
+function step(d){ cur = (cur + d + list.length) % list.length; show(); }
+$("lbX").onclick = closeLb; $("lbP").onclick = () => step(-1); $("lbN").onclick = () => step(1);
+$("lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!$("lb").classList.contains("on")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+
+/* add media (preview, no internet needed) */
+$("addBtn").onclick = () => $("dlg").classList.toggle("on");
+$("file").onchange = e => {
+  const files = [...e.target.files];
+  let added = false;
+  const fill = (type, w) => {
+    // replace first empty slot of that type, else append
+    const slot = WORK.find(x => x.type === type && !x.src);
+    if (slot) Object.assign(slot, w); else WORK.push(Object.assign({type, cat:"Added"}, w));
+  };
+  const jobs = files.map(f => new Promise(done => {
+    const url = URL.createObjectURL(f), title = f.name.replace(/\.[^.]+$/, "");
+    if (f.type.startsWith("image/")){ fill("image", {src:url, title, cat:"Graphic"}); done(); }
+    else if (f.type.startsWith("video/")){
+      const v = document.createElement("video");
+      v.preload = "metadata";
+      v.onloadedmetadata = () => { fill(v.videoHeight > v.videoWidth * 1.2 ? "reel" : "video", {src:url, title, cat:"Video"}); done(); };
+      v.onerror = done; v.src = url;
+    } else done();
+  }));
+  Promise.all(jobs).then(() => { build(); e.target.value = ""; });
+};
+
+/* hero timeline playhead */
+(function(){
+  const ph = $("ph"), tc = $("tc"), tl = ph.parentElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, DUR = 16000;
+  function tick(t){
+    const p = still ? 0.12 : (t % DUR) / DUR, w = tl.clientWidth - 44;
+    ph.style.left = (44 + p * w) + "px";
+    const s = p * DUR / 1000, ss = Math.floor(s), ff = Math.floor((s - ss) * 25);
+    tc.textContent = "00:00:" + String(ss).padStart(2,"0") + ":" + String(ff).padStart(2,"0");
+    if (!still) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+build();
+/* carousels: slides ke liye file path likho, jaise "media/c1-1.jpg". "" ka matlab placeholder */
+const CAROUSELS = [
+  {title:"WHERE VISIONARIES INVEST IN TOMORROW", cat:"Instagram carousel", slides:["media/c1-1.jpeg","media/c1-2.jpeg","media/c1-3.jpeg","media/c1-4.jpeg"]},
+{title:"THE SCIENCE BEHIND CLEAN AIR CONTROL", cat:"Instagram carousel", slides:["media/c2-1.png","media/c2-2.png","media/c2-3.png","media/c2-4.png","media/c2-4.png"]},
+  {title:"5 Freelancing idea To Get Your First Client", cat:"Instagram carousel", slides:["media/c3-1.jpg","media/c3-2.jpg","media/c3-3.jpg","media/c3-4.jpg","media/c3-5.jpg","media/c3-6.jpg","media/c3-7.jpg"]},
+];
+
+function buildCars(){
+  const g = $("gCars"); g.innerHTML = "";
+  CAROUSELS.forEach((c, i) => {
+    const h = HUES[i % HUES.length];
+    const slides = c.slides.map((s, k) => s
+      ? '<img src="' + s + '" alt="' + c.title + ' slide ' + (k+1) + '" loading="lazy">'
+      : '<div class="ph-art" style="background:linear-gradient(145deg,hsl(' + h + ' 55% 32%),hsl(' + ((h+50)%360) + ' 50% 16%))">Slide ' + (k+1) + '</div>'
+    ).join("");
+    const el = document.createElement("div");
+    el.className = "car";
+    el.innerHTML = '<div class="car-s">' + slides + '</div>' +
+      '<div class="car-f"><div>' + c.title + '<small>' + c.cat + '</small></div>' +
+      '<div class="car-b"><button aria-label="Previous slide">&#8249;</button><span class="car-n">1/' + c.slides.length + '</span><button aria-label="Next slide">&#8250;</button></div></div>';
+    const s = el.querySelector(".car-s"), n = el.querySelector(".car-n"), b = el.querySelectorAll("button");
+    b[0].onclick = () => s.scrollBy({left:-s.clientWidth, behavior:"smooth"});
+    b[1].onclick = () => s.scrollBy({left:s.clientWidth, behavior:"smooth"});
+    s.addEventListener("scroll", () => { n.textContent = (Math.round(s.scrollLeft / s.clientWidth) + 1) + "/" + c.slides.length; });
+    g.appendChild(el);
+  });
+}
+buildCars();/* Print: har project ke pages mein image ka path likho, jaise "media/pack1-1.jpg".
+   Pehli image cover banti hai. "" ka matlab placeholder. */
+const PRINT = {
+  packaging: [
+    {title:"Crispy Banana Chips", cat:"Pouch design", pages:["media/pack1-1.png"]},
+    {title:"Crispy Banana Chips", cat:"Pouch design", pages:["media/pack1-2.png"]},
+    {title:"Crispy Banana Chips", cat:"Pouch design", pages:["media/pack1-3.png"]},
+  ],
+  magazine: [
+    {title:"Magazine name", cat:"Fashion issue", pages:["media/mag1.jpg"]},
+{title:"Magazine name", cat:"Lifestyle issue", pages:["media/mag2.jpg"]},
+{title:"Magazine name", cat:"Brochure", pages:["media/mag3.jpg"]}
+  ]
+};
+let tab = "packaging", pvList = [], pvI = 0, pvTitle = "";
+
+function buildPrint(){
+  const g = $("gPrint"); g.innerHTML = "";
+  PRINT[tab].forEach((p, i) => {
+    const h = HUES[(i + (tab === "magazine" ? 3 : 0)) % HUES.length];
+    const ratio = tab === "magazine" ? "210/297" : "16/9";
+    const first = p.pages.find(s => s) || "";
+    const art = first
+      ? '<img src="' + first + '" alt="' + p.title + '" loading="lazy">'
+      : '<div class="ph-art" style="background:linear-gradient(145deg,hsl(' + h + ' 55% 32%),hsl(' + ((h+50)%360) + ' 50% 16%))">Your cover</div>';
+    const b = document.createElement("button");
+    b.className = "card"; b.style.aspectRatio = ratio;
+    b.setAttribute("aria-label", "Open " + p.title);
+    b.innerHTML = art + '<span class="pg-n">' + p.pages.length + (tab === "magazine" ? " pages" : " views") + '</span>' +
+      '<span class="cap">' + p.title + '<small>' + p.cat + '</small></span>';
+    b.onclick = () => { pvList = p.pages; pvI = 0; pvTitle = p.title + " | " + p.cat; showPv(); $("pvw").classList.add("on"); };
+    g.appendChild(b);
+  });
+}
+function showPv(){
+  const s = pvList[pvI];
+  $("pvM").innerHTML = s
+    ? '<img src="' + s + '" alt="">'
+    : '<div class="ph-art" style="width:min(80vw,460px);aspect-ratio:4/5;background:var(--panel);border-radius:8px">Add your image here</div>';
+  $("pvT").textContent = pvTitle + " (" + (pvI + 1) + "/" + pvList.length + ")";
+}
+function stepPv(d){ pvI = (pvI + d + pvList.length) % pvList.length; showPv(); }
+function closePv(){ $("pvw").classList.remove("on"); $("pvM").innerHTML = ""; }
+$("pvX").onclick = closePv; $("pvP").onclick = () => stepPv(-1); $("pvN").onclick = () => stepPv(1);
+$("pvw").addEventListener("click", e => { if (e.target.id === "pvw") closePv(); });
+document.addEventListener("keydown", e => {
+  if (!$("pvw").classList.contains("on")) return;
+  if (e.key === "Escape") closePv();
+  if (e.key === "ArrowLeft") stepPv(-1);
+  if (e.key === "ArrowRight") stepPv(1);
+});
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  tab = b.dataset.t;
+  document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  buildPrint();
+});
+buildPrint();const EDUCATION = [
+  {label:"Education", course:"BBA (CA)", place:"College name, Pune", year:"2 years completed | 2021 - 2023", cert:""},
+  {label:"Course", course:"Graphic Design & Video Editing", place:"Orange Design Institute, Magarpatta, Pune", year:"8-month course | 2024", cert:"https://drive.google.com/file/d/1WWhwGH89e5LVGDDyDkoV4UofnLIF2pSn/view?usp=drive_link"}
+];
+$("edu").innerHTML = EDUCATION.map((e, i) =>
+  '<div style="' + (i ? 'margin-top:26px' : '') + '">' +
+  '<h3 style="margin:0 0 12px;font-family:var(--display);font-size:22px">' + e.label + '</h3>' +
+  '<b style="display:block;font-weight:600;font-size:18px">' + e.course + '</b>' +
+  '<span style="display:block;color:var(--mute);font-size:14px;margin-top:2px">' + e.place + '</span>' +
+  '<span style="display:block;color:var(--mute);font-size:14px;margin-top:2px">' + e.year + '</span>' +
+  (e.cert ? '<a href="' + e.cert + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:13.5px;color:var(--amber);border-bottom:1px solid var(--amber)">View certificate</a>' : '') +
+  '</div>'
+).join("");</script><script>
+(function(){
+  const row = document.querySelector(".edu-row"); if (!row) return;
+  const EDU = [
+    {label:"Education", course:"BBA (CA)", place:"College name, Pune", year:"2 years completed | 2021 - 2023", cert:""},
+    {label:"Course", course:"Graphic Design & Video Editing", place:"Orange Design Institute, Magarpatta, Pune", year:"8-month course | 2024", cert:"https://drive.google.com/file/d/1WWhwGH89e5LVGDDyDkoV4UofnLIF2pSn/view?usp=drive_link"}
+  ];
+  const EXP = [
+    {role:"Graphic Designer", company:"Irizpro AI Solutions", type:"Full-time", dates:"Nov 2025 - Present", dur:"1 yr 1 mo", loc:""},
+    {role:"Graphic Designer", company:"Socialsip", type:"Freelance", dates:"Jun 2025 - Aug 2025", dur:"3 mos", loc:"Pune District, Maharashtra, India | Remote"},
+    {role:"Graphic Designer", company:"CUSTOM TEE LAB", type:"Internship", dates:"May 2025 - Jun 2025", dur:"2 mos", loc:"Pune District, Maharashtra, India | Remote"}
+  ];
+  const H = "margin:0 0 12px;font-family:var(--display);font-size:22px";
+  const B = "display:block;font-weight:600;font-size:18px";
+  const S = "display:block;color:var(--mute);font-size:14px;margin-top:2px";
+  const left = EDU.map((e, i) =>
+    '<div style="' + (i ? "margin-top:26px" : "") + '"><h3 style="' + H + '">' + e.label + '</h3>' +
+    '<b style="' + B + '">' + e.course + '</b><span style="' + S + '">' + e.place + '</span><span style="' + S + '">' + e.year + '</span>' +
+    (e.cert ? '<a href="' + e.cert + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:13.5px;color:var(--amber);border-bottom:1px solid var(--amber)">View certificate</a>' : "") +
+    '</div>').join("");
+  const right = EXP.map((x, i) =>
+    '<div style="' + (i ? "margin-top:22px" : "") + '"><b style="' + B + '">' + x.role + '</b>' +
+    '<span style="' + S + '">' + x.company + ' | ' + x.type + '</span><span style="' + S + '">' + x.dates + ' | ' + x.dur + '</span>' +
+    (x.loc ? '<span style="' + S + '">' + x.loc + '</span>' : "") + '</div>').join("");
+  const wide = window.innerWidth > 820;
+  row.className = "";
+  row.style.cssText = "grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;display:grid;gap:28px;grid-template-columns:" + (wide ? "1fr 1fr" : "1fr");
+  row.innerHTML = '<div>' + left + '</div>' +
+    '<div style="' + (wide ? "border-left:1px solid #4d3b6b;padding-left:60px" : "") + '"><h3 style="' + H + '">Experience</h3>' + right + '</div>';
+})();
+</script>
+<script>
+/* Reels/videos: cover ke bina seedha video chalta hai (muted, loop). Click karne par sound ke saath badi khulti hai. */
+const _io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target.querySelector("video"); if (!v) return;
+  if (e.isIntersecting){ v.muted = true; v.play().catch(() => {}); } else { v.pause(); }
+}), {threshold:0.35});
+function build(){
+  _io.disconnect();
+  const g = {reel:$("gReels"), video:$("gVids"), image:$("gGfx")};
+  Object.values(g).forEach(e => e.innerHTML = "");
+  WORK.forEach((w, i) => {
+    const b = document.createElement("button");
+    b.className = "card"; b.dataset.i = i;
+    b.setAttribute("aria-label", "Open " + w.title);
+    const h = HUES[i % HUES.length];
+    let inner = "";
+    if (!w.src){
+      const ratio = w.type === "image" ? (w.r || "4/3") : (w.type === "reel" ? "9/16" : "16/9");
+      inner = '<div class="ph-art" style="aspect-ratio:' + ratio + ';background:linear-gradient(145deg,hsl(' + h + ' 55% 32%),hsl(' + ((h+50)%360) + ' 50% 16%))">Your ' + w.type + ' goes here</div>';
+    } else if (w.type === "image"){
+      inner = '<img src="' + w.src + '" alt="' + w.title + '" loading="lazy">';
+    } else {
+      inner = '<video src="' + w.src + '" muted loop playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>';
+    }
+    inner += '<span class="cap">' + w.title + '<small>' + w.cat + '</small></span>';
+    b.innerHTML = inner;
+    const v = b.querySelector("video");
+    if (v){
+      v.muted = true;
+      v.addEventListener("error", () => {
+        const msg = document.createElement("div");
+        msg.style.cssText = "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;background:rgba(0,0,0,.7);color:#ffb4b4;font:12px/1.5 monospace;z-index:2";
+        msg.innerHTML = "Video load nahi hua<br>" + w.src + "<br>code " + (v.error ? v.error.code : "?");
+        b.appendChild(msg);
+      });
+      _io.observe(b);
+    }
+    b.addEventListener("click", () => openLb(i));
+    g[w.type].appendChild(b);
+  });
+}
+function show(){
+  const w = WORK[list[cur]], m = $("lbM");
+  if (!w.src){
+    m.innerHTML = '<div class="ph-art" style="width:min(80vw,520px);aspect-ratio:' + (w.type === "reel" ? "9/16" : "16/9") + ';background:var(--panel);border-radius:8px">Add your file to see it here</div>';
+  } else if (w.type === "image"){
+    m.innerHTML = '<img src="' + w.src + '" alt="' + w.title + '">';
+  } else {
+    m.innerHTML = '<video src="' + w.src + '" controls autoplay playsinline ' + (w.type === "reel" ? 'style="max-height:82vh"' : '') + '></video>';
+    const v = m.querySelector("video");
+    v.addEventListener("error", () => {
+      m.innerHTML = '<div style="max-width:460px;padding:24px;color:#ffb4b4;font:15px/1.6 monospace;text-align:center">Video chal nahi paaya.<br>Path: ' + w.src + '<br>Error code: ' + (v.error ? v.error.code : "?") + '</div>';
+    });
+    v.play().catch(() => {});
+  }
+  $("lbT").textContent = w.title + " | " + w.cat;
+}
+build();
+</script></body>
+</html>
