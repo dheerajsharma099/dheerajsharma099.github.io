@@ -271,6 +271,9 @@ const CONFIG = {
   email: "dheeraj.kj42@gmail.com",
   phone: "+91 70300 82747",
   instagram: "@yogeshrajey",
+    linkedin: "https://www.linkedin.com/in/YOUR-LINKEDIN",
+  behance: "https://www.behance.net/YOUR-BEHANCE",
+  resume: "resume.pdf",
   tools: ["Photoshop","Illustrator","Adobe InDesign","CorelDRAW","Premiere Pro","CapCut"],
   services: ["Reels and short-form video editing","Brand and promo videos","Colour correction and grading","Posters and social media creatives","YouTube thumbnails","Logo and brand design"]
 };
@@ -308,7 +311,10 @@ $("svc").innerHTML = CONFIG.services.map(t => "<li>" + t + "</li>").join("");
 $("ct").innerHTML =
   '<a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>' +
   '<a href="tel:' + CONFIG.phone.replace(/\s/g,"") + '">' + CONFIG.phone + '</a>' +
-  '<span>Instagram ' + CONFIG.instagram + '</span>';
+    '<a href="https://www.instagram.com/' + CONFIG.instagram.replace("@","") + '" target="_blank">Instagram ' + CONFIG.instagram + '</a>' +
+  '<a href="' + CONFIG.linkedin + '" target="_blank">LinkedIn</a>' +
+  '<a href="' + CONFIG.behance + '" target="_blank">Behance</a>' +
+  '<a href="' + CONFIG.resume + '" target="_blank">Resume</a>';
 
 /* cards */
 function build(){
